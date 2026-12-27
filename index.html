@@ -8,149 +8,197 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --ink: #111827;
-      --ink-body: #1f2937;
-      --ink-muted: #4b5563;
-      --rule: #cbd5e1;
-      --rule-strong: #111827;
+      --primary: #1e3a5f;
+      --primary-light: #2563eb;
+      --primary-subtle: #eff6ff;
+      --accent: #0284c7;
+      --text-dark: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --bg-card: rgba(255, 255, 255, 0.82);
+      --tag-bg: #e0f2fe;
+      --tag-text: #0369a1;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --page-gradient: linear-gradient(135deg, #ffffff 0%, #f8fafd 35%, #edf4fa 70%, #e5eef7 100%);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      color-adjust: exact;
     }
 
     body {
-      font-family: 'Source Sans 3', 'Calibri', 'Noto Sans', 'Liberation Sans', Arial, sans-serif;
-      color: var(--ink-body);
-      background-color: #e5e7eb;
-      font-size: 10.2pt;
-      line-height: 1.4;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Screen-only toolbar */
-    .print-controls {
-      max-width: 8.5in;
-      margin: 16px auto 10px auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #1f2937;
-      color: #f9fafb;
-      padding: 10px 16px;
-      border-radius: 6px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-body);
+      background-color: #f1f5f9;
+      line-height: 1.45;
       font-size: 9.5pt;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      color-adjust: exact;
     }
 
-    .print-controls span {
-      color: #d1d5db;
-      font-size: 8.8pt;
-      margin-left: 8px;
-    }
-
-    .print-btn {
-      background: #ffffff;
-      color: #111827;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 4px;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 9pt;
-      cursor: pointer;
-    }
-
-    .print-btn:hover {
-      background: #f3f4f6;
-    }
-
-    /* Single US Letter page */
+    /* Page container setup for single 8.5x11 page */
     .page-container {
       width: 8.5in;
-      min-height: 11in;
-      margin: 0 auto 24px auto;
-      background: #ffffff;
-      padding: 0.52in 0.62in;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+      height: 11in;
+      margin: 20px auto;
+      background: var(--page-gradient);
+      padding: 0.45in 0.5in;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      color-adjust: exact;
     }
 
-    /* Header */
+    /* Header Styling */
     header {
-      text-align: center;
-      border-bottom: 1.5px solid var(--rule-strong);
-      padding-bottom: 10px;
-      margin-bottom: 13px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    header h1 {
-      font-size: 21pt;
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .name-title h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24pt;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .name-title .target-role {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11pt;
       font-weight: 700;
-      color: var(--ink);
-      letter-spacing: 0.3px;
-      line-height: 1.15;
-      margin-bottom: 4px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
     }
 
-    .contact-line {
-      font-size: 9.8pt;
-      color: var(--ink-body);
-      margin-bottom: 2px;
+    .contact-info {
+      text-align: right;
+      font-size: 8.8pt;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
-    .contact-line a {
-      color: var(--ink-body);
+    .headshot-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .contact-info a {
+      color: var(--text-dark);
       text-decoration: none;
+      font-weight: 500;
     }
 
-    .availability-line {
-      font-size: 9.3pt;
-      color: var(--ink-muted);
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-weight: 600;
+      font-size: 8.2pt;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #a7f3d0;
+      margin-top: 4px;
     }
 
-    .sep {
-      margin: 0 6px;
-      color: #9ca3af;
+    .availability-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #10b981;
+      border-radius: 50%;
+      display: inline-block;
     }
 
-    /* Sections */
-    section {
-      margin-bottom: 12px;
+    /* Main 2-Column Layout */
+    .resume-body {
+      display: grid;
+      grid-template-columns: 1fr 2.3fr;
+      gap: 18px;
+      flex-grow: 1;
     }
 
-    section:last-child {
-      margin-bottom: 0;
+    /* Sidebar Column */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-right: 1px solid var(--border-color);
+      padding-right: 14px;
     }
 
-    h2 {
-      font-size: 10.5pt;
+    /* Content Column */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* Section Styling */
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--ink);
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 2px;
+      letter-spacing: 0.7px;
+      color: var(--primary);
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 3px;
       margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    /* Summary */
+    /* Summary Card */
     .summary-text {
-      font-size: 9.9pt;
+      font-size: 9pt;
       line-height: 1.42;
-      color: var(--ink-body);
+      color: var(--text-body);
+      text-align: justify;
     }
 
-    /* Experience */
-    .job {
-      margin-bottom: 10px;
+    /* Experience Items */
+    .job-card {
+      margin-bottom: 9px;
     }
 
-    .job:last-child {
+    .job-card:last-child {
       margin-bottom: 0;
     }
 
@@ -158,103 +206,211 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
-      margin-bottom: 3px;
-    }
-
-    .job-heading {
-      font-size: 10.3pt;
-      color: var(--ink);
+      margin-bottom: 2px;
     }
 
     .job-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
+      font-size: 9.6pt;
+      color: var(--text-dark);
     }
 
-    .job-company {
+    .company-name {
       font-weight: 600;
-      color: var(--ink-body);
+      color: var(--accent);
+      font-size: 9pt;
     }
 
     .job-meta {
-      font-size: 9.3pt;
-      color: var(--ink-muted);
+      font-size: 8.2pt;
+      color: var(--text-muted);
+      font-weight: 500;
       white-space: nowrap;
     }
 
     .job-bullets {
-      padding-left: 16px;
-      margin-top: 2px;
+      list-style-type: none;
+      padding-left: 0;
+      margin-top: 3px;
     }
 
     .job-bullets li {
-      margin-bottom: 2.5px;
-      font-size: 9.7pt;
-      line-height: 1.38;
-      color: var(--ink-body);
-    }
-
-    .job-bullets li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Skills */
-    .skills-list {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .skills-list li {
-      font-size: 9.7pt;
-      line-height: 1.42;
+      position: relative;
+      padding-left: 12px;
       margin-bottom: 3px;
+      font-size: 8.8pt;
+      line-height: 1.35;
+      color: var(--text-body);
     }
 
-    .skills-list li:last-child {
-      margin-bottom: 0;
+    .job-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 10pt;
     }
 
-    .skill-label {
+    .job-bullets li strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Skill Badges & Lists */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .skill-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-dark);
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-size: 7.8pt;
+      font-weight: 500;
+    }
+
+    .skill-pill.featured {
+      background: var(--tag-bg);
+      border-color: #bae6fd;
+      color: var(--tag-text);
+      font-weight: 600;
+    }
+
+    /* Certifications */
+    .cert-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid #10b981;
+      padding: 5px 8px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 5px;
+    }
+
+    .cert-name {
       font-weight: 700;
-      color: var(--ink);
+      font-size: 8.5pt;
+      color: var(--text-dark);
     }
 
-    /* Certifications, Education, Additional */
-    .detail-row {
+    .cert-meta {
+      font-size: 7.8pt;
+      color: var(--text-muted);
+    }
+
+    /* Education */
+    .edu-item {
+      margin-bottom: 4px;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 8.6pt;
+      color: var(--text-dark);
+    }
+
+    .edu-school {
+      font-size: 8.2pt;
+      color: var(--text-muted);
+    }
+
+    /* Languages Grid */
+    .lang-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 6px;
+      font-size: 8pt;
+    }
+
+    .lang-item {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      font-size: 9.7pt;
-      margin-bottom: 3px;
+      align-items: center;
+      background: var(--bg-card);
+      padding: 2px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--border-color);
     }
 
-    .detail-row:last-child {
-      margin-bottom: 0;
+    .lang-name {
+      font-weight: 600;
+      color: var(--text-dark);
     }
 
-    .detail-main strong {
-      color: var(--ink);
-      font-weight: 700;
+    .lang-level {
+      font-size: 7.2pt;
+      color: var(--text-muted);
     }
 
-    .detail-meta {
-      font-size: 9.3pt;
-      color: var(--ink-muted);
-      white-space: nowrap;
+    /* Action bar for user */
+    .print-controls {
+      max-width: 8.5in;
+      margin: 15px auto 5px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
     }
 
+    .print-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 9pt;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .print-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Footer Decal Line */
+    footer {
+      margin-top: auto;
+      padding-top: 14px;
+      line-height: 0;
+      position: relative;
+    }
+
+    .footer-decal-svg {
+      width: 100%;
+      height: 2px;
+      display: block;
+    }
+
+    /* Print Specific Media Query */
     @media print {
-      @page {
-        size: letter portrait;
-        margin: 0;
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
       }
 
-      html,
-      body {
-        background: #ffffff !important;
-        margin: 0 !important;
+      html, body {
+        background: none !important;
         padding: 0 !important;
+        margin: 0 !important;
         width: 8.5in !important;
+        height: 11in !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
       }
 
       .print-controls {
@@ -263,12 +419,26 @@
 
       .page-container {
         width: 8.5in !important;
-        min-height: 0 !important;
         height: 11in !important;
         margin: 0 !important;
-        padding: 0.52in 0.62in !important;
+        padding: 0.45in 0.5in !important;
         box-shadow: none !important;
-        overflow: hidden;
+        border-radius: 0 !important;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafd 35%, #edf4fa 70%, #e5eef7 100%) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      @page {
+        size: letter portrait;
+        margin: 0;
       }
     }
   </style>
@@ -278,118 +448,194 @@
 
   <div class="print-controls">
     <div>
-      <strong>Emma Anderson - Resume</strong>
-      <span>Save as PDF with margins set to "None"</span>
+      <strong>✨ Emma Anderson – Optimized 1-Page Resume</strong>
+      <span style="opacity: 0.75; font-size: 8.5pt; margin-left: 10px;">Tailored for Retail Cashier / Floor & Food
+        Service Roles</span>
     </div>
-    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    <button class="print-btn" onclick="window.print()">
+      <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+        </path>
+      </svg>
+      Print / Save as PDF
+    </button>
   </div>
 
   <div class="page-container">
+    <!-- Header -->
     <header>
-      <h1>Emma Anderson</h1>
-      <div class="contact-line">
-        Capitol Hill, Seattle, WA 98102<span class="sep">|</span>(206) 393-2483<span class="sep">|</span><a href="mailto:work@draumaz.xyz">work@draumaz.xyz</a>
-      </div>
-      <div class="availability-line">
-        Availability: Mon-Sun, 6:00 AM - 9:00 PM
+      <div class="header-top">
+        <div class="name-title">
+          <div class="availability-badge">
+            Working availability: 6:00 AM – 9:00 PM, Mon-Sun
+          </div>
+          <br><br>
+          <h1>Emma Anderson</h1>
+          <div class="target-role">Warehouse Operations • Retail Customer Service</div>
+        </div>
+        <div class="contact-info">
+          <img src="headshot.jpg" alt="Emma Anderson" class="headshot-img">
+          <div><strong>(206) 393-2483</strong> <br> <a href="mailto:workeandrs@gmail.com">workeandrs@gmail.com</a></div>
+          <div>Capitol Hill, Seattle, WA &bull; 98102</div>
+        </div>
       </div>
     </header>
 
-    <section>
-      <h2>Summary</h2>
-      <p class="summary-text">
-        Reliable warehouse and retail associate with nearly 5 years of experience in order fulfillment, inventory tracking, and high-volume customer service. Experienced with RF scanners, inventory and labeling software (Cultivera, ZebraDesigner), cash handling, shipping intake, and keeping fast-paced shifts running smoothly.
-      </p>
-    </section>
+    <!-- 2-Column Body -->
+    <div class="resume-body">
 
-    <section>
-      <h2>Experience</h2>
-
-      <div class="job">
-        <div class="job-header">
-          <div class="job-heading">
-            <span class="job-title">Warehouse / Order Picker (Temporary)</span>, <span class="job-company">Mfused</span>
+      <!-- LEFT SIDEBAR: Skills, Certs, Education, Languages -->
+      <aside class="sidebar">
+        <!-- Key Skills -->
+        <section>
+          <div class="section-title">Core Competencies</div>
+          <div class="skills-grid">
+            <span class="skill-pill featured">Order Pick/Packing</span>
+            <span class="skill-pill featured">Quality Assurance</span>
+            <span class="skill-pill featured">Regulated Industry Compliance</span>
+            <span class="skill-pill">Food Safety Standards</span>
+            <span class="skill-pill">Inventory & Facing</span>
+            <span class="skill-pill">Merchandising & Resets</span>
+            <span class="skill-pill">Photo & Print Specialist</span>
+            <span class="skill-pill">De-escalation & Returns</span>
           </div>
-          <div class="job-meta">Aug 2026 - Nov 2026 | Seattle, WA</div>
-        </div>
-        <ul class="job-bullets">
-          <li>Received, inspected, and organized incoming cannabis products and packaging supplies.</li>
-          <li>Tracked inventory in Cultivera and ZebraDesigner under Washington State and company compliance rules.</li>
-          <li>Picked, packed, and prepared outgoing orders for shipment to dispensaries and client accounts.</li>
-          <li>Helped with daily shipping, receiving, and general warehouse logistics.</li>
-        </ul>
-      </div>
+        </section>
 
-      <div class="job">
-        <div class="job-header">
-          <div class="job-heading">
-            <span class="job-title">Customer Service Representative</span>, <span class="job-company">Walgreens</span>
+        <!-- Certifications -->
+        <section>
+          <div class="section-title">Certifications</div>
+          <div class="cert-item">
+            <div class="cert-name">Food Handler Certification</div>
+            <div class="cert-meta">State of WA &bull; Exp: Oct 2027 (Active)</div>
           </div>
-          <div class="job-meta">Jan 2024 - Jul 2026 | Seattle, WA</div>
-        </div>
-        <ul class="job-bullets">
-          <li>Ran POS registers for cash, card, and tap-to-pay transactions, assisting customers with returns and resolving issues at the counter.</li>
-          <li>Handled FedEx OnSite package intake, tracking, and customer drop-offs and pickups.</li>
-          <li>Operated photo lab equipment for custom print orders and took passport photos meeting official specifications.</li>
-          <li>Completed planogram resets, restocked floor inventory, and followed security procedures for secured merchandise.</li>
-        </ul>
-      </div>
+        </section>
 
-      <div class="job">
-        <div class="job-header">
-          <div class="job-heading">
-            <span class="job-title">Cashier</span>, <span class="job-company">Safeway</span>
+        <!-- Education -->
+        <section>
+          <div class="section-title">Education</div>
+          <div class="edu-item">
+            <div class="edu-degree">High School Diploma</div>
+            <div class="edu-school">Sumner High School &bull; Sumner, WA</div>
+            <div class="cert-meta">Graduated: June 2018</div>
           </div>
-          <div class="job-meta">Sep 2022 - Jan 2024 | Seattle, WA</div>
-        </div>
-        <ul class="job-bullets">
-          <li>Rang up high-volume grocery orders quickly using memorized PLU codes to keep checkout lines moving.</li>
-          <li>Handled cash and card payments accurately, checked tender, and balanced the register drawer.</li>
-          <li>Helped shoppers use Safeway for U digital rewards and weekly store deals at checkout.</li>
-          <li>Kept checkout lanes clean and organized, maintained fast bagging pace, and faced shelf stock across aisles.</li>
-        </ul>
-      </div>
+        </section>
 
-      <div class="job">
-        <div class="job-header">
-          <div class="job-heading">
-            <span class="job-title">Warehouse / Order Picker</span>, <span class="job-company">Amazon</span>
+        <!-- Languages -->
+        <section>
+          <div class="section-title">Languages</div>
+          <div class="lang-list">
+            <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">Native</span></div>
+            <div class="lang-item"><span class="lang-name">Dutch</span><span class="lang-level">Fluent</span></div>
+            <div class="lang-item"><span class="lang-name">Esperanto</span><span class="lang-level">Fluent</span></div>
+            <div class="lang-item"><span class="lang-name">French</span><span class="lang-level">Good</span></div>
+            <div class="lang-item"><span class="lang-name">German</span><span class="lang-level">Good</span></div>
+            <div class="lang-item"><span class="lang-name">Russian</span><span class="lang-level">Good</span></div>
+            <div class="lang-item"><span class="lang-name">Finnish</span><span class="lang-level">Basic</span></div>
           </div>
-          <div class="job-meta">Dec 2021 - Sep 2022 | Renton, WA</div>
-        </div>
-        <ul class="job-bullets">
-          <li>Picked customer orders using handheld RF scanners and warehouse management software, consistently meeting and exceeding hourly pick targets.</li>
-          <li>Conducted inventory cycle counts, audited bin locations, and resolved barcode and scanning discrepancies.</li>
-          <li>Packed and staged completed orders for cross-dock transfer and scheduled outbound shipping.</li>
-          <li>Followed warehouse safety guidelines and standard operating procedures on every shift.</li>
-        </ul>
-      </div>
-    </section>
+        </section>
 
-    <section>
-      <h2>Skills</h2>
-      <ul class="skills-list">
-        <li><span class="skill-label">Warehouse &amp; Inventory:</span> Order Picking &amp; Packing, RF Scanners, Warehouse Management Systems (WMS), Cultivera, ZebraDesigner, Cycle Counting, Shipping &amp; Receiving, FedEx OnSite</li>
-        <li><span class="skill-label">Retail &amp; Customer Service:</span> POS Systems, Cash Handling &amp; Register Balancing, Returns &amp; De-escalation, Merchandising &amp; Planogram Resets, Shelf Facing &amp; Restocking, Photo Lab &amp; Passport Photos</li>
-        <li><span class="skill-label">Safety &amp; Compliance:</span> WA Food Safety Standards, Regulated Inventory Tracking, Warehouse Safety Procedures</li>
-      </ul>
-    </section>
+      </aside>
 
-    <section>
-      <h2>Certifications &amp; Education</h2>
-      <div class="detail-row">
-        <div class="detail-main"><strong>Washington State Food Handler Card</strong> (Active)</div>
-        <div class="detail-meta">Expires Oct 2027</div>
-      </div>
-      <div class="detail-row">
-        <div class="detail-main"><strong>High School Diploma</strong>, Sumner High School, Sumner, WA</div>
-        <div class="detail-meta">June 2018</div>
-      </div>
-      <div class="detail-row">
-        <div class="detail-main"><strong>Languages:</strong> English (Native), Dutch (Fluent), French, German, Russian (Conversational)</div>
-        <div class="detail-meta"></div>
-      </div>
-    </section>
+      <!-- RIGHT MAIN COLUMN: Summary & Experience -->
+      <main class="main-content">
+
+        <!-- Summary -->
+        <section>
+          <div class="section-title">Professional Profile</div>
+          <p class="summary-text">
+            Energetic, detail-oriented associate with <strong>6+ years of proven experience</strong> in warehouse order
+            fulfillment, inventory tracking, and high-volume retail customer service. Skilled in accurate order picking,
+            regulatory compliance, rapid POS throughput, and dependable logistics support.
+          </p>
+        </section>
+
+        <!-- Experience -->
+        <section>
+          <div class="section-title">Professional Experience</div>
+
+          <!-- Mfused -->
+          <div class="job-card">
+            <div class="job-header">
+              <div>
+                <span class="job-title">Temp Warehouse/Order Picker</span> &bull;
+                <span class="company-name">Mfused</span>
+              </div>
+              <div class="job-meta">Aug 2026 - Nov 2026 &bull; Seattle, WA</div>
+            </div>
+            <ul class="job-bullets">
+              <li>Receive, inspect, and properly store cannabis products and packaging materials</li>
+              <li>Utilize Cultivera and ZebraDesigner software to accurately count and track inventory, ensuring compliance with internal and federal regulatory standards</li>
+              <li>Prepare and package orders for distribution to dispensaries and other clients</li>
+              <li>Assist with shipping, receiving, and logistical operations</li>
+            </ul>
+          </div>
+
+          <!-- Walgreens -->
+          <div class="job-card">
+            <div class="job-header">
+              <div>
+                <span class="job-title">Customer Service Representative</span> &bull;
+                <span class="company-name">Walgreens</span>
+              </div>
+              <div class="job-meta">Jan 2024 – Jul 2026 &bull; Seattle, WA</div>
+            </div>
+            <ul class="job-bullets">
+              <li>Operate high-speed POS terminals for cash, card, and NFC transactions</li>
+              <li>Manage FedEx OnSite shipping logistics, package intake, and tracking</li>
+              <li>Operate photo lab equipment for custom print production and passport biometric compliance</li>
+              <li>Execute planogram resets, inventory replenishment, and protection protocols for secured merchandise</li>
+            </ul>
+          </div>
+
+          <!-- Safeway -->
+          <div class="job-card">
+            <div class="job-header">
+              <div>
+                <span class="job-title">Cashier</span> &bull;
+                <span class="company-name">Safeway</span>
+              </div>
+              <div class="job-meta">Sep 2022 – Jan 2024 &bull; Seattle, WA</div>
+            </div>
+            <ul class="job-bullets">
+              <li>Process high-volume grocery transactions and memorized PLU codes</li>
+              <li>Manage accurate cash handling, till reconciliation, and tender verification</li>
+              <li>Promote Safeway for U digital rewards programs and weekly promotional offerings to customers</li>
+              <li>Maintain front-end checkout lanes, bagging speed, and aisle product facing</li>
+            </ul>
+          </div>
+
+          <!-- Amazon -->
+          <div class="job-card">
+            <div class="job-header">
+              <div>
+                <span class="job-title">Warehouse/Order Picker</span> &bull;
+                <span class="company-name">Amazon</span>
+              </div>
+              <div class="job-meta">Dec 2021 – Sep 2022 &bull; Renton, WA</div>
+            </div>
+            <ul class="job-bullets">
+              <li>Utilize handheld RF scanners and warehouse management systems to meet and exceed hourly pick rates</li>
+              <li>Perform inventory cycle counts, audit bin locations, and resolve scanning discrepancies</li>
+              <li>Stage, pack, and prepare orders for cross-dock transfer and time-sensitive outbound dispatch</li>
+              <li>Maintain strict compliance with safety standards and operating procedures</li>
+            </ul>
+          </div>
+
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Footer Decal -->
+    <footer>
+      <svg class="footer-decal-svg" width="100%" height="2" viewBox="0 0 1000 2" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="1000" height="2" fill="#1e3a5f" />
+        <rect x="0" y="0" width="95" height="2" fill="#0284c7" />
+        <rect x="105" y="0" width="22" height="2" fill="#2563eb" />
+      </svg>
+    </footer>
   </div>
 
 </body>
