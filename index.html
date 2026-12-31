@@ -24,7 +24,8 @@
       cursor: pointer;
     }
     nav a[aria-current] { color: #075e66; background: #dcf3f1; border-color: currentColor; font-weight: bold; }
-    .print { margin-left: auto; background: #075e66; color: white; border-color: transparent; }
+    .actions { margin-left: auto; display: flex; gap: 6px; }
+    .download { background: #075e66; color: white; border-color: transparent; }
     main { background: white; padding: .48in .58in; box-shadow: 0 6px 24px #17324814; }
     h1, h2, h3, p { margin: 0; }
     h1 { font-size: 28pt; line-height: 1.1; letter-spacing: -.7pt; }
@@ -69,13 +70,14 @@
     @media screen and (max-width: 560px) {
       nav { gap: 6px; }
       nav a { flex: 1 auto; text-align: center; padding: 10px 4px; font-size: 10pt; }
-      .print { width: 100%; }
+      .actions { width: 100%; }
+      .actions > * { flex: 1; }
     }
-    @page { size: letter; margin: .48in .58in; }
+    @page { size: letter; margin: 0; }
     @media print {
       nav { display: none; }
       body { background: white; }
-      main { margin: 0; padding: 0; box-shadow: none; }
+      main { margin: 0; box-shadow: none; }
       article { break-inside: avoid; }
     }
   </style>
@@ -85,7 +87,10 @@
     <a href="#warehouse">Warehouse</a>
     <a href="#combined">Combined</a>
     <a href="#retail">Retail &amp; Cashier</a>
-    <button class="print" type="button" onclick="window.print()">Print / Save PDF</button>
+    <div class="actions">
+      <button type="button" onclick="window.print()">Print</button>
+      <a class="download" href="Emma-Anderson-warehouse.pdf" download>Download PDF</a>
+    </div>
   </nav>
   <main>
     <header aria-live="polite">
@@ -174,10 +179,13 @@
     </section>
   </main>
   <script>
-    const versions = Array.from(document.querySelectorAll('nav a'));
+    // The standalone HTML has no adjacent PDF files.
+    if (location.protocol === 'file:') document.querySelector('.download').hidden = true;
+    const versions = Array.from(document.querySelectorAll('nav > a'));
     function showResume() {
       const selected = versions.find(link => link.hash === location.hash) || versions[0];
       document.body.dataset.role = selected.hash.slice(1);
+      document.querySelector('.download').href = 'Emma-Anderson-' + document.body.dataset.role + '.pdf';
       document.title = 'Emma Anderson - ' + selected.textContent + ' Resume';
       for (const link of versions) {
         if (link === selected) link.setAttribute('aria-current', 'page');

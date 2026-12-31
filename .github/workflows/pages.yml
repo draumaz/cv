@@ -24,7 +24,15 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: mkdir site && cp index.html site/
+      - name: Build one-page resumes without browser headers or footers
+        run: |
+          mkdir site
+          cp index.html site/
+          for role in warehouse combined retail; do
+            pdf="site/Emma-Anderson-$role.pdf"
+            google-chrome --headless --no-sandbox --no-pdf-header-footer --print-to-pdf="$PWD/$pdf" "file://$PWD/index.html#$role"
+            test -s "$pdf"
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
