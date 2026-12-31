@@ -50,6 +50,14 @@
     li + li, section p + p { margin-top: 3px; }
     li::marker { color: #075e66; }
     body[data-role="warehouse"] .retail, body[data-role="retail"] .warehouse { display: none; }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      :root { view-transition-name: none; }
+      main { view-transition-name: resume; }
+      ::view-transition-group(resume) {
+        animation-duration: 280ms;
+        animation-timing-function: ease-in-out;
+      }
+    }
     @media screen and (max-width: 816px) {
       main { padding: 24px 5%; font-size: 12pt; }
       nav { margin: 12px auto; }
@@ -160,7 +168,19 @@
       switchRole.textContent = 'Switch to ' + labels[next];
       switchRole.onclick = () => { location.hash = next; };
     }
-    window.addEventListener('hashchange', showResume);
+    const allowMotion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
+    let transition;
+    window.addEventListener('hashchange', () => {
+      if (document.startViewTransition && allowMotion.matches) {
+        transition = document.startViewTransition(showResume);
+      } else {
+        showResume();
+      }
+    });
+    window.addEventListener('beforeprint', () => {
+      transition?.skipTransition();
+      showResume();
+    });
     showResume();
   </script>
 </body>
